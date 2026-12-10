@@ -23,6 +23,7 @@ What if a website could also supply the workflow for the page you're using? Say 
 <div class="admonition-content">
 <p><strong>WebMCP gives agents actions.</strong> A website exposes tools the agent can call from the browser.</p>
 <p><strong>Skills over MCP gives agents workflows.</strong> A website can tell a compatible agent which tools to use, in what order, for the page the user has open.</p>
+<p><strong>Where the skill lives in this demo:</strong> in the pizza page’s JavaScript, inside the tab’s iframe. The page reads the selected menu from <code>sessionStorage</code>, generates <code>SKILL.md</code>, and serves it from an in-memory catalog via the MCP Skills Extension running in that same iframe. WebMCP carries the requests; the optional relay doesn’t store the skill.</p>
 </div>
 </aside>
 
@@ -48,7 +49,7 @@ I started with Google Chrome Labs’ [zaMaker! demo](https://github.com/GoogleCh
 
 **Read and verify.** The client fetches `SKILL.md` and checks that the bytes match the manifest. In the Garden tab, the recipe says Pesto and four basil toppings. Reading leaves the pizza untouched.
 
-The recipe comes from the menu stored in that tab, not from a file fetched over HTTP. The extension serves a different recipe at the same skill URI when the menu changes.
+There’s no HTTP endpoint for the recipe. Switching menus reloads the pizza frame, which generates new recipe bytes at the same skill URI.
 
 **Approve and build.** After I click **Approve & build**, the [demo runner](https://github.com/itsnikhil/tab-skills-lab/blob/main/src/host.js) rechecks the manifest and calls the existing `set_pizza_style` and `add_topping` tools. It only accepts the two test recipes; it doesn’t execute arbitrary Markdown.
 
