@@ -18,7 +18,15 @@ keywords:
 
 What if a website could also supply the workflow for the page you're using? Say you open a project and ask an agent to prepare a preview. The tools might be the same on every project, but one project may require a screenshot and a reviewer while another only needs a build. The site already knows which project is open. It could hand the agent the right playbook rather than make it infer one from the interface.
 
-## Tools are the actions. Skills describe the workflow.
+<aside class="admonition" data-admonition-type="important">
+<p class="admonition-title">The idea</p>
+<div class="admonition-content">
+<p><strong>WebMCP gives agents actions.</strong> A website exposes tools the agent can call from the browser.</p>
+<p><strong>Skills over MCP gives agents workflows.</strong> A website can tell a compatible agent which tools to use, in what order, for the page the user has open.</p>
+</div>
+</aside>
+
+## How the two standards fit together
 
 [Anthropic introduced Agent Skills](https://www.anthropic.com/research/equipping-agents-with-agent-skills) as reusable folders of instructions and supporting files, centered on a `SKILL.md`. The MCP community's [Skills over MCP extension (SEP-2640)](https://skills.extensions.modelcontextprotocol.io/specification/beta/skills) gives a compatible agent a standard way to discover those skills, obtain a manifest, and read the files. The extension is separate from WebMCP. A website that exposes WebMCP tools doesn't automatically expose any skills.
 
@@ -44,10 +52,11 @@ The recipe comes from the menu stored in that tab, not from a file fetched over 
 
 **Approve and build.** After I click **Approve & build**, the [demo runner](https://github.com/itsnikhil/tab-skills-lab/blob/main/src/host.js) rechecks the manifest and calls the existing `set_pizza_style` and `add_topping` tools. It only accepts the two test recipes; it doesn’t execute arbitrary Markdown.
 
-<video controls playsinline preload="none" style="width:100%;height:auto;" aria-label="Animated walkthrough: discover, verify, approve and build">
-  <source src="https://itsnikhil.github.io/tab-skills-lab/media/watch-the-skill-flow.mp4" type="video/mp4">
-  <a href="https://itsnikhil.github.io/tab-skills-lab/#walkthrough">Watch the walkthrough on Tab Skills Lab</a>
+<video controls playsinline preload="metadata" width="900" height="640" poster="/blog/images/tab-skills-lab/same-tools-different-recipe.webp" style="width:100%;height:auto;" aria-label="Animated walkthrough: discover, verify, approve and build">
+  <source src="/blog/images/tab-skills-lab/walkthrough.mp4" type="video/mp4">
 </video>
+
+[Open the walkthrough video directly](/blog/images/tab-skills-lab/walkthrough.mp4) · [Watch on the demo site](https://itsnikhil.github.io/tab-skills-lab/#walkthrough)
 
 I also tried it with the skill hidden. The pizza tools still showed up, but the runner was set up not to guess. It left the canvas alone.
 
