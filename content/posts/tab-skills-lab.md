@@ -1,7 +1,7 @@
 ---
-title: "What if a browser tab could give an agent a skill?"
+title: "What if websites could give agents a workflow?"
 date: 2026-12-10
-description: "Two tabs, the same WebMCP tools, and different pizza recipes. A proof of concept running the MCP Skills Extension inside Chrome."
+description: "WebMCP exposes what websites can do. Skills over MCP can tell agents how to use those actions together. Tab Skills Lab is a browser-side proof of concept."
 tags:
     - MCP
     - WebMCP
@@ -14,17 +14,25 @@ keywords:
     - WebMCP
 ---
 
-Say I ask a browser agent to **make the house slice**. The pizza site gives it two buttons it can press: **set the style** and **add toppings**. But neither button tells it what the house slice is.
+[WebMCP](https://developer.chrome.com/docs/ai/webmcp/imperative-api) gives websites a way to expose tools from the browser. A site can tell an agent it knows how to create a draft, attach a file, or request a review. The tools tell the agent which actions are available and what inputs they take. They don't necessarily tell it which actions belong together for the task at hand.
 
-That’s the difference I wanted to test: **a tool is an action; a skill is the recipe for using those actions.** Instead of making the agent guess, could the tab hand it the recipe for the menu it’s showing right now?
+What if a website could also supply the workflow for the page you're using? Say you open a project and ask an agent to prepare a preview. The tools might be the same on every project, but one project may require a screenshot and a reviewer while another only needs a build. The site already knows which project is open. It could hand the agent the right playbook rather than make it infer one from the interface.
 
-I ran the same request on two tabs of the same page. The Market tab handed over a recipe for **Bianca with three mushrooms**. The Garden tab handed over **Pesto with four basil toppings**. Neither needed a different pizza tool. Only the recipe changed.
+## Tools are the actions. Skills describe the workflow.
+
+[Anthropic introduced Agent Skills](https://www.anthropic.com/research/equipping-agents-with-agent-skills) as reusable folders of instructions and supporting files, centered on a `SKILL.md`. The MCP community's [Skills over MCP extension (SEP-2640)](https://skills.extensions.modelcontextprotocol.io/specification/beta/skills) gives a compatible agent a standard way to discover those skills, obtain a manifest, and read the files. The extension is separate from WebMCP. A website that exposes WebMCP tools doesn't automatically expose any skills.
+
+That gives us two pieces that can work together: WebMCP exposes what the browser page can do; a skill tells the agent how the site expects those actions to be used for a particular workflow. The workflow can come from the same browser document as the tools and reflect what the user has open, rather than being a single set of instructions for the whole website. The agent can read it before deciding what to do, and the site can still require approval for actions.
+
+## Tab Skills Lab: a pizza-sized proof of concept
+
+To test this, I asked for the house slice in two tabs running the same pizza page. Both tabs exposed tools to set the pizza style and add toppings. The Market tab offered **Bianca with three mushrooms**; the Garden tab offered **Pesto with four basil toppings**. The site exposed the same actions in both tabs and supplied a different recipe for each menu.
 
 [Watch the walkthrough](https://itsnikhil.github.io/tab-skills-lab/#walkthrough) without setting anything up, or [try it in Chrome with WebMCP enabled](https://itsnikhil.github.io/tab-skills-lab/lab/). The [source and test traces](https://github.com/itsnikhil/tab-skills-lab) are on GitHub.
 
 ![Same pizza tools, two recipes: Market has Bianca and mushrooms; Garden has Pesto and basil](/blog/images/tab-skills-lab/same-tools-different-recipe.webp)
 
-## Watch the recipe go from the tab to the agent
+### What the agent reads before touching the pizza
 
 I started with Google Chrome Labs’ [zaMaker! demo](https://github.com/GoogleChromeLabs/webmcp-tools/tree/d4ae8c418ac787dd38bdcd55d5ed6a0e12c7daf5/demos/pizza-maker). It already exposes the pizza controls through WebMCP. I added a recipe based on the current menu and ran the [official MCP Skills Extension](https://ts.sdk.modelcontextprotocol.io/v2/servers/skills.html) inside the pizza page itself.
 
@@ -43,7 +51,7 @@ The recipe comes from the menu stored in that tab, not from a file fetched over 
 
 I also tried it with the skill hidden. The pizza tools still showed up, but the runner was set up not to guess. It left the canvas alone.
 
-## Where the Skills Extension actually runs
+### Where the Skills Extension actually runs
 
 The [pizza page](https://github.com/itsnikhil/tab-skills-lab/blob/main/src/pizza-skills.js) answers the standard MCP requests inside Chrome. WebMCP carries those requests to the page through one transport tool, `mcp_exchange`. An external client can use a [small local relay](https://github.com/itsnikhil/tab-skills-lab/blob/main/relay.mjs) to reach the tab over stdio; the relay doesn’t implement any Skills methods.
 
@@ -53,9 +61,9 @@ In protocol terms: `skills/list` and `skills/get` return the metadata and manife
 
 I tested both menus in real Chrome. The [browser trace](https://github.com/itsnikhil/tab-skills-lab/blob/main/proof/browser-proof.json) shows the same skill URI with two hashes, three mushrooms in Market, and four basil toppings in Garden. The [separate client trace](https://github.com/itsnikhil/tab-skills-lab/blob/main/proof/relay-proof.json) shows the Garden recipe verified over stdio. I didn’t test Claude Code’s skill loader.
 
-## What I’d use this for
+## Where this could help
 
-A pizza site could just add a `make_house_slice` tool. I kept the simple tools because I wanted to test whether the **same actions could serve a workflow that changes with the tab**, without the agent having to know every recipe in advance.
+A pizza site could just add a `make_house_slice` tool. Skills are more interesting when the underlying actions are reusable and the instructions depend on the task or page. Think of a project handoff checklist, a customer-support triage procedure, or a dashboard with its own instructions for interpreting metrics.
 
 When I hid the skill and tried again, discovery came back empty and the runner left the pizza blank. The hash checks the recipe’s bytes; it doesn’t tell you whether to trust the website’s instructions.
 
@@ -65,4 +73,4 @@ This is a workflow test, not a model benchmark. I used a small runner so I could
 
 [MCP-B](https://github.com/MiguelsPizza/WebMCP/blob/main/MCP-B%20Protocol.md) already showed how to run an MCP server in a tab. [Cloudflare’s discovery draft](https://github.com/cloudflare/agent-skills-discovery-rfc) and [cf-webmcp](https://github.com/basgr/cf-webmcp) explore publishing skills at a site-wide URL. I wanted to see what happens when the official Skills Extension serves a recipe chosen by one open tab instead.
 
-The next test I’d try: open two projects in the same developer tool and ask the agent to “prepare a preview” in each. Then switch projects without reloading and ask again. Does it get the new instructions or keep following the old recipe? If you build browser agents, I’d love to know what you’d bind a skill to: the current document, the current project, or something else.
+The next test I’d try is changing projects without reloading the page. Can an agent tell that the workflow changed, discard instructions it already reviewed, and ask for approval against the new ones? If you build browser agents, I’d love to know what you’d bind a skill to: the current document, the current project, or something else.
