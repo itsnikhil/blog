@@ -1,5 +1,5 @@
 ---
-title: "What if a browser tab could give an agent a skill?"
+title: "What if your website could teach AI agents how to use it?"
 date: 2026-12-10
 description: "WebMCP exposes what websites can do. Skills over MCP can tell agents how to use those actions together. Tab Skills Lab is a browser-side proof of concept."
 tags:
