@@ -8,7 +8,8 @@
 <small>TAB SKILLS LAB / SECOND EXPERIMENT</small>
 <h1>One dashboard. Six tools.</h1>
 <p class="lead">Which ones make a weekly report? A skill supplies the order, the missing-data check, and the point where a person needs to approve the export.</p>
-<div class="grid">
+<p><a href="#walkthrough">Watch the walkthrough without WebMCP</a></p>
+<div class="grid" id="interactive">
 <section class="card"><h2>1. Pick a scenario</h2>
 <label><input id="offer" type="checkbox" checked>Offer the weekly report skill</label>
 <label><input id="gap" type="checkbox">Simulate a missing Wednesday</label>
@@ -23,8 +24,28 @@
 <pre id="csv" hidden></pre>
 </section>
 </div>
+<section class="card" id="walkthrough" aria-labelledby="walk-heading" style="margin-top:16px;max-width:560px">
+<h2 id="walk-heading">Watch without WebMCP</h2>
+<p>A short recording from the real dashboard. No browser flags or setup required.</p>
+<video controls playsinline preload="metadata" width="720" height="900" poster="./walkthrough-poster.webp" style="width:100%;height:auto;border-radius:8px" aria-label="Weekly report walkthrough: check coverage, review a preview, approve export, and stop when data is missing">
+<source src="./walkthrough.mp4" type="video/mp4">
+</video>
+<p><a href="./walkthrough.mp4">Open the video directly</a></p>
+<details>
+<summary>Read the steps instead</summary>
+<ol>
+<li>With the skill off, the runner sees the same six tools but doesn’t select a workflow.</li>
+<li>With the skill on, it selects last week, verifies all seven days, and previews the report.</li>
+<li>The dashboard generates a mock CSV only after a person approves.</li>
+<li>With Wednesday missing, the workflow stops before preview or export.</li>
+</ol>
+</details>
+</section>
 <p>Local mock data only. The CSV appears on screen. Nothing downloads or goes to a server. The test uses a deterministic runner, not an LLM benchmark.</p>
 <p><a href="../../posts/tab-skills-lab/">Back to the article</a> · <a href="./proof.json">Test trace</a> · <a href="./source.zip">Source and reproduction steps</a></p>
 <noscript>This demonstration needs JavaScript. See the article for the test results.</noscript>
 </main>
+<script>
+if(!document.modelContext || typeof document.modelContext.getTools !== 'function') document.getElementById('interactive').style.display='none';
+</script>
 <script type="module" src="./bundle.js"></script>

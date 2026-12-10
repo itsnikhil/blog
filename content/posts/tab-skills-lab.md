@@ -63,7 +63,11 @@ I tried three cases without reloading the page or changing the tool list:
 
 This shows what the workflow adds to a fixed toolset. The runner is deterministic, so the first case doesn’t tell us whether an LLM could figure out the same steps unaided.
 
-![Weekly report dashboard showing the seven-row preview and the approval step](/blog/demos/weekly-report/weekly-report-proof.webp)
+<video controls playsinline preload="metadata" width="720" height="900" poster="/blog/demos/weekly-report/walkthrough-poster.webp" style="width:min(100%,480px);height:auto" aria-label="Weekly report walkthrough, no WebMCP required">
+  <source src="/blog/demos/weekly-report/walkthrough.mp4" type="video/mp4">
+</video>
+
+[Open the dashboard video directly](/blog/demos/weekly-report/walkthrough.mp4) · [Read the walkthrough](/blog/demos/weekly-report/#walkthrough)
 
 [Try the dashboard in Chrome with WebMCP enabled](/blog/demos/weekly-report/) · [Read the test trace](/blog/demos/weekly-report/proof.json) · [Download the source](/blog/demos/weekly-report/source.zip)
 
