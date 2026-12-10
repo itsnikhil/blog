@@ -51,6 +51,22 @@ The client uses `skills/list` to discover the skill, `skills/get` to check its m
 
 The [browser trace](https://github.com/itsnikhil/tab-skills-lab/blob/main/proof/browser-proof.json) records the same skill URI with two different hashes and verifies both pizza outcomes. The [separate client trace](https://github.com/itsnikhil/tab-skills-lab/blob/main/proof/relay-proof.json) verifies the Garden recipe over stdio. A matching hash confirms the bytes, not that you should trust the instructions. I tested the protocol with the official SDK client, not Claude Code’s skill loader or a model’s ability to follow arbitrary instructions.
 
+## One page, one toolset, still a useful skill
+
+The dashboard experiment takes the tab switch out of the picture. One page exposes six tools, including filters, sorting, a preview, and a CSV export. The `weekly-report` skill tells the runner to select last week, stop if a day is missing, and ask for approval after showing the preview.
+
+I tried three cases without reloading the page or changing the tool list:
+
+- **Skill off:** the runner saw the tools but didn’t choose a workflow.
+- **Complete week:** it showed a seven-row preview. The dashboard rejected an early export and produced a mock CSV only after a click.
+- **Wednesday missing:** it stopped before preview or export.
+
+This shows what the workflow adds to a fixed toolset. The runner is deterministic, so the first case doesn’t tell us whether an LLM could figure out the same steps unaided.
+
+![Weekly report dashboard showing the seven-row preview and the approval step](/blog/demos/weekly-report/weekly-report-proof.webp)
+
+[Try the dashboard in Chrome with WebMCP enabled](/blog/demos/weekly-report/) · [Read the test trace](/blog/demos/weekly-report/proof.json) · [Download the source](/blog/demos/weekly-report/source.zip)
+
 ## What I’d try next
 
 [MCP-B](https://github.com/MiguelsPizza/WebMCP/blob/main/MCP-B%20Protocol.md) already showed how to run an MCP server in a tab, and [Cloudflare’s discovery draft](https://github.com/cloudflare/agent-skills-discovery-rfc) explores publishing skills at a site-wide URL. The question I wanted to test was narrower: can the document that holds the current state also supply the workflow?

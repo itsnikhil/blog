@@ -1,0 +1,71 @@
+{
+  "browser": "160.0.8195.19",
+  "oneDocument": true,
+  "navigations": 0,
+  "tools": [
+    "check_coverage",
+    "clear_filters",
+    "export_csv",
+    "preview_report",
+    "set_period",
+    "sort_rows"
+  ],
+  "noSkill": [
+    {
+      "label": "No skill offered. The six tools are still available."
+    }
+  ],
+  "earlyExport": {
+    "ok": false,
+    "reason": "A human needs to approve the current preview."
+  },
+  "approved": [
+    {
+      "label": "Read and verified weekly-report.",
+      "data": {
+        "uri": "skill://weekly-report/SKILL.md"
+      }
+    },
+    {
+      "label": "Selected last week."
+    },
+    {
+      "label": "Coverage complete: all seven days."
+    },
+    {
+      "label": "Preview ready. Waiting for human approval.",
+      "data": {
+        "ok": true,
+        "rows": 7
+      }
+    },
+    {
+      "label": "Approval received. Mock CSV generated.",
+      "data": {
+        "ok": true,
+        "rows": 7
+      }
+    }
+  ],
+  "missing": [
+    {
+      "label": "Read and verified weekly-report.",
+      "data": {
+        "uri": "skill://weekly-report/SKILL.md"
+      }
+    },
+    {
+      "label": "Selected last week."
+    },
+    {
+      "label": "Missing Wed. Stopped before preview.",
+      "data": {
+        "complete": false,
+        "missing": [
+          "Wed"
+        ]
+      }
+    }
+  ],
+  "passed": true
+}

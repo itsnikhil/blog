@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly report · Tab Skills Lab</title>
+<style>
+:root{color-scheme:light;--ink:#183129;--muted:#4e6259;--b:#d4e1d8;--accent:#155c45}*{box-sizing:border-box}body{margin:0;background:#f4f7f2;color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:1010px;margin:auto;padding:30px 20px}h1{margin:0;font-size:clamp(35px,6vw,68px);letter-spacing:-.05em;line-height:1.02}h2{margin:0 0 6px;font-size:22px}p{margin:10px 0;color:var(--muted)}small{color:var(--accent);font-weight:750;letter-spacing:.09em}a{color:var(--accent)}.lead{font-size:19px;max-width:680px;margin-bottom:24px}.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}.card{background:white;border:1px solid var(--b);padding:17px;border-radius:15px;min-width:0}label{display:block;margin:8px 0}input{margin-right:8px}button{font:inherit;padding:9px 12px;border:1px solid var(--accent);border-radius:8px;color:var(--accent);background:white;margin:5px 4px 0 0;cursor:pointer}button.primary{background:var(--accent);color:white}button:disabled{opacity:.45;cursor:default}.status{margin:10px 0!important;padding:10px 12px;background:#eef3ed;border-radius:8px;color:#254f3e;font-weight:650}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.4 ui-monospace,monospace;background:#f3f5f3;padding:10px;border-radius:8px;min-height:46px}ul{padding-left:22px}.tools{font:13px/1.7 monospace;overflow-wrap:anywhere}@media(max-width:680px){.grid{grid-template-columns:1fr}}
+</style>
+<main>
+<small>TAB SKILLS LAB / SECOND EXPERIMENT</small>
+<h1>One dashboard. Six tools.</h1>
+<p class="lead">Which ones make a weekly report? A skill supplies the order, the missing-data check, and the point where a person needs to approve the export.</p>
+<div class="grid">
+<section class="card"><h2>1. Pick a scenario</h2>
+<label><input id="offer" type="checkbox" checked>Offer the weekly report skill</label>
+<label><input id="gap" type="checkbox">Simulate a missing Wednesday</label>
+<button id="prepare" class="primary" disabled>Prepare weekly report</button>
+<p id="status" class="status" role="status">Loading the browser demo…</p>
+<p><strong>Dashboard tools</strong></p><p class="tools" id="inventory">—</p>
+</section>
+<section class="card"><h2>2. Review the workflow</h2>
+<ol id="trace" aria-label="Workflow trace"></ol>
+<pre id="preview">No report preview.</pre>
+<button id="approve" disabled>Approve &amp; generate mock CSV</button>
+<pre id="csv" hidden></pre>
+</section>
+</div>
+<p>Local mock data only. The CSV appears on screen. Nothing downloads or goes to a server. The test uses a deterministic runner, not an LLM benchmark.</p>
+<p><a href="../../posts/tab-skills-lab/">Back to the article</a> · <a href="./proof.json">Test trace</a> · <a href="./source.zip">Source and reproduction steps</a></p>
+<noscript>This demonstration needs JavaScript. See the article for the test results.</noscript>
+</main>
+<script type="module" src="./bundle.js"></script>
